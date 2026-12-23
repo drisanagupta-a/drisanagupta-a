@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/drisana-gupta-intro.gif" alt="DRISANA GUPTA" width="880" />
+</p>
+
 ## Hi there 👋
 
 <!--

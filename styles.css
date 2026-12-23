@@ -1,0 +1,387 @@
+:root {
+  --bg-cream: #F8F6EF;
+  --ink-charcoal: #1C1F22;
+  --ink-depth-1: #2E333A;
+  --ink-depth-2: #484E57;
+  --accent-cobalt: #2B53D2;
+  --accent-orange: #EF7036;
+  --accent-lime: #C5D94A;
+  --border-subtle: rgba(28, 31, 34, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-cream);
+  color: var(--ink-charcoal);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  padding: clamp(1rem, 3.5vw, 2.5rem);
+  background-color: var(--bg-cream);
+}
+
+.stage-card {
+  width: min(880px, 100%);
+  display: flex;
+  justify-content: center;
+}
+
+/* Responsive 880:200 container using container query units so typography & SVG scale cleanly */
+.artboard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 880 / 200;
+  container-type: inline-size;
+  background-color: var(--bg-cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5cqi;
+  overflow: hidden;
+}
+
+.c2-crop {
+  position: absolute;
+  top: 2.95cqi;
+  left: 3.86cqi;
+  width: 4.09cqi;
+  height: 4.09cqi;
+  transform-origin: top left;
+}
+
+.c2-lockup {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: 1.59cqi;
+  padding-top: 1.14cqi;
+}
+
+.c2-name-line {
+  display: flex;
+  align-items: baseline;
+  gap: 2.5cqi;
+}
+
+.word-row {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  perspective: 130.68cqi;
+  perspective-origin: 50% 45%;
+  transform-style: preserve-3d;
+}
+
+.c2-word-first .word-row {
+  font-family: 'Clash Display', 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 7.2727cqi;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--ink-charcoal);
+}
+
+.c2-word-last .word-row {
+  font-family: 'Clash Display', 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 7.2727cqi;
+  line-height: 1;
+  letter-spacing: 0.055em;
+  color: var(--ink-charcoal);
+}
+
+.letter-slot {
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+.letter-3d {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50% -0.46em;
+  transform: rotateX(0deg);
+  will-change: transform;
+}
+
+.letter-face {
+  display: block;
+  backface-visibility: hidden;
+}
+
+.letter-face--front {
+  position: relative;
+  color: var(--ink-charcoal);
+  transform: translateZ(0px);
+}
+
+.letter-face--depth-1,
+.letter-face--depth-2 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.letter-face--depth-1 {
+  color: var(--ink-depth-1);
+  transform: translateZ(-0.022em) scale(0.992);
+}
+
+.letter-face--depth-2 {
+  color: var(--ink-depth-2);
+  transform: translateZ(-0.044em) scale(0.986);
+}
+
+/* Glyph-clipped internal crystal facet reflections (zero blur) */
+.letter-crystal-facets,
+.letter-crystal-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translateZ(0.2px);
+}
+
+.letter-crystal-facets--a {
+  background-image:
+    linear-gradient(
+      126deg,
+      transparent 34%,
+      rgba(248, 246, 239, 0.14) 34.4%,
+      rgba(248, 246, 239, 0.05) 45%,
+      rgba(248, 246, 239, 0.25) 45.4%,
+      rgba(248, 246, 239, 0.25) 46.8%,
+      transparent 47.2%
+    ),
+    linear-gradient(
+      38deg,
+      transparent 42%,
+      rgba(155, 188, 255, 0.14) 42.4%,
+      rgba(155, 188, 255, 0.05) 57%,
+      transparent 57.4%
+    );
+}
+
+.letter-crystal-facets--b {
+  background-image:
+    linear-gradient(
+      52deg,
+      transparent 28%,
+      rgba(248, 246, 239, 0.16) 28.4%,
+      rgba(248, 246, 239, 0.06) 40%,
+      rgba(220, 232, 255, 0.24) 40.4%,
+      rgba(220, 232, 255, 0.24) 41.6%,
+      transparent 42%
+    ),
+    linear-gradient(
+      142deg,
+      transparent 50%,
+      rgba(145, 178, 255, 0.12) 50.4%,
+      rgba(248, 246, 239, 0.04) 64%,
+      transparent 64.4%
+    );
+}
+
+.letter-crystal-facets--c {
+  background-image:
+    linear-gradient(
+      112deg,
+      transparent 40%,
+      rgba(248, 246, 239, 0.15) 40.4%,
+      rgba(248, 246, 239, 0.05) 51%,
+      rgba(248, 246, 239, 0.22) 51.4%,
+      rgba(248, 246, 239, 0.22) 52.6%,
+      transparent 53%
+    ),
+    linear-gradient(
+      24deg,
+      transparent 35%,
+      rgba(165, 196, 255, 0.11) 35.4%,
+      rgba(165, 196, 255, 0.03) 48%,
+      transparent 48.4%
+    );
+}
+
+.letter-crystal-sheen {
+  background-image: linear-gradient(
+    114deg,
+    transparent 38%,
+    rgba(248, 246, 239, 0.08) 44%,
+    rgba(248, 246, 239, 0.36) 49.5%,
+    rgba(195, 218, 255, 0.28) 51.5%,
+    rgba(248, 246, 239, 0.06) 56%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  background-position: 140% 0%;
+}
+
+.letter-glint {
+  position: absolute;
+  width: 1.02cqi;
+  height: 1.02cqi;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.c2-swiss-bars {
+  display: flex;
+  align-items: center;
+  gap: 0.91cqi;
+  margin-top: 2.05cqi;
+}
+
+.c2-bar-orange {
+  display: block;
+  width: 6.36cqi;
+  height: 0.68cqi;
+  background-color: var(--accent-orange);
+  transform-origin: left center;
+}
+
+.c2-bar-lime {
+  display: block;
+  width: 2.5cqi;
+  height: 0.68cqi;
+  background-color: var(--accent-lime);
+  transform-origin: left center;
+}
+
+.c2-bar-cobalt-dot {
+  display: block;
+  width: 0.68cqi;
+  height: 0.68cqi;
+  border-radius: 999px;
+  background-color: var(--accent-cobalt);
+}
+
+.c2-stamp {
+  flex-shrink: 0;
+  width: 8.64cqi;
+  height: 8.64cqi;
+}
+
+/* Interactive controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem 1.4rem;
+  padding-top: 1.25rem;
+}
+
+.replay-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--ink-charcoal);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+.replay-btn:hover {
+  border-color: var(--accent-cobalt);
+  color: var(--accent-cobalt);
+  background-color: rgba(43, 83, 210, 0.04);
+}
+
+.replay-btn:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 3px;
+}
+
+.replay-icon {
+  transition: transform 200ms ease;
+}
+
+.replay-btn:active .replay-icon {
+  transform: rotate(-45deg);
+}
+
+.palette-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  color: rgba(28, 31, 34, 0.62);
+  letter-spacing: 0.03em;
+}
+
+.swatch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+/* Exact 880x200 export mode with zero margins or UI chrome */
+body.export-mode .page {
+  min-height: 100vh;
+  height: 100vh;
+  grid-template-rows: 1fr;
+  padding: 0;
+}
+
+body.export-mode .stage-card {
+  width: 880px;
+}
+
+body.export-mode .artboard {
+  width: 880px;
+  height: 200px;
+}
+
+body.export-mode .controls {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .replay-btn,
+  .replay-icon {
+    transition: none;
+  }
+}
